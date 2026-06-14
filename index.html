@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2024년 12.3 비상계엄 — 헌법 제1조 위반 쟁점</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif;
+      background: #f5f5f7;
+      color: #1d1d1f;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      background: #000;
+      color: #f5f5f7;
+      text-align: center;
+      padding: 100px 24px 90px;
+    }
+
+    .hero .eyebrow {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: #6e6e73;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 64px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+      margin-bottom: 20px;
+      background: linear-gradient(180deg, #f5f5f7 60%, #86868b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero .subtitle {
+      font-size: 19px;
+      font-weight: 400;
+      color: #86868b;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* ── Container ── */
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 72px 24px 80px;
+    }
+
+    /* ── Section title ── */
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #0071e3;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(24px, 3.5vw, 36px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #1d1d1f;
+      margin-bottom: 40px;
+    }
+
+    /* ── Overview grid ── */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      background: #d2d2d7;
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 80px;
+    }
+
+    .overview-item {
+      background: #fff;
+      padding: 32px 24px;
+      text-align: center;
+    }
+
+    .overview-item .label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #6e6e73;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .overview-item .value {
+      font-size: 17px;
+      font-weight: 600;
+      color: #1d1d1f;
+      letter-spacing: -0.01em;
+    }
+
+    /* ── Issue cards ── */
+    .issue-section {
+      margin-bottom: 80px;
+    }
+
+    .issue-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .issue-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 36px 32px;
+    }
+
+    .issue-card .issue-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      background: #0071e3;
+      color: #fff;
+      border-radius: 50%;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .issue-card h3 {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #1d1d1f;
+      margin-bottom: 12px;
+    }
+
+    .issue-card p {
+      font-size: 15px;
+      color: #3a3a3c;
+      margin-bottom: 14px;
+    }
+
+    .issue-card .callout {
+      background: #f5f5f7;
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 13px;
+      color: #1d1d1f;
+      line-height: 1.6;
+    }
+
+    .issue-card .callout strong {
+      color: #0071e3;
+    }
+
+    /* ── Timeline / Procedure table ── */
+    .procedure-section {
+      margin-bottom: 80px;
+    }
+
+    .procedure-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      background: #d2d2d7;
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .procedure-row {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      background: #fff;
+    }
+
+    .procedure-row.header {
+      background: #f5f5f7;
+    }
+
+    .procedure-row .col {
+      padding: 20px 28px;
+    }
+
+    .procedure-row.header .col {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #6e6e73;
+    }
+
+    .procedure-row .col:first-child {
+      border-right: 2px solid #f5f5f7;
+      font-weight: 600;
+      font-size: 15px;
+      color: #1d1d1f;
+    }
+
+    .procedure-row .col:last-child {
+      font-size: 15px;
+      color: #3a3a3c;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #d1f5d3;
+      color: #1a7f37;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    .badge.yellow {
+      background: #fff3cd;
+      color: #856404;
+    }
+
+    /* ── Verdict ── */
+    .verdict-section {
+      margin-bottom: 80px;
+    }
+
+    .verdict-card {
+      background: #000;
+      border-radius: 24px;
+      padding: 56px 52px;
+      color: #f5f5f7;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .verdict-card::before {
+      content: '\201C';
+      position: absolute;
+      top: -20px;
+      left: 36px;
+      font-size: 220px;
+      color: rgba(255,255,255,0.04);
+      font-family: Georgia, serif;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .verdict-card .case-id {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #6e6e73;
+      margin-bottom: 24px;
+    }
+
+    .verdict-card blockquote {
+      font-size: clamp(18px, 2.5vw, 24px);
+      font-weight: 500;
+      line-height: 1.55;
+      letter-spacing: -0.01em;
+      color: #f5f5f7;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 32px;
+    }
+
+    .verdict-card blockquote .highlight {
+      color: #0a84ff;
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    .verdict-card .verdict-note {
+      font-size: 14px;
+      color: #86868b;
+      border-top: 1px solid #2d2d2f;
+      padding-top: 24px;
+    }
+
+    .verdict-card .verdict-note strong {
+      color: #f5f5f7;
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: #f5f5f7;
+      border-top: 1px solid #d2d2d7;
+      text-align: center;
+      padding: 32px 24px;
+    }
+
+    footer p {
+      font-size: 13px;
+      color: #6e6e73;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 720px) {
+      .overview-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .issue-cards {
+        grid-template-columns: 1fr;
+      }
+      .procedure-row {
+        grid-template-columns: 1fr;
+      }
+      .procedure-row .col:first-child {
+        border-right: none;
+        border-bottom: 1px solid #f0f0f0;
+        color: #0071e3;
+        font-size: 13px;
+      }
+      .verdict-card {
+        padding: 36px 28px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .overview-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="eyebrow">헌법 제1조 위반 쟁점</div>
+    <h1>2024년 12.3<br>비상계엄</h1>
+    <p class="subtitle">민주공화국 원리 및 국민주권 침해 여부 분석</p>
+  </div>
+
+  <div class="container">
+
+    <!-- 사건 개요 -->
+    <div class="section-label">사건 개요</div>
+    <div class="section-title">무슨 일이 있었나</div>
+
+    <div class="overview-grid">
+      <div class="overview-item">
+        <div class="label">계엄 선포</div>
+        <div class="value">2024년 12월 3일 밤</div>
+      </div>
+      <div class="overview-item">
+        <div class="label">계엄 해제</div>
+        <div class="value">2024년 12월 4일 새벽</div>
+      </div>
+      <div class="overview-item">
+        <div class="label">지속 시간</div>
+        <div class="value">약 6시간</div>
+      </div>
+      <div class="overview-item">
+        <div class="label">해제 요인</div>
+        <div class="value">국회 계엄 해제 의결</div>
+      </div>
+    </div>
+
+    <!-- 헌법 제1조 연관 쟁점 -->
+    <div class="issue-section">
+      <div class="section-label">핵심 쟁점</div>
+      <div class="section-title">헌법 제1조와의 충돌</div>
+
+      <div class="issue-cards">
+        <div class="issue-card">
+          <div class="issue-num">①</div>
+          <h3>국민주권 원리 침해</h3>
+          <p>계엄군이 국회 진입을 시도하여 계엄 해제 의결을 물리적으로 방해하려 했습니다.</p>
+          <div class="callout">
+            국민이 선출한 국회의 권한을 무력으로 봉쇄 시도<br>
+            → <strong>국민으로부터 나온 권력</strong> 부정
+          </div>
+        </div>
+        <div class="issue-card">
+          <div class="issue-num">②</div>
+          <h3>민주공화국 원리 훼손</h3>
+          <p>계엄 선포 요건(전시·사변·국가비상사태)에 해당하지 않는다는 주장이 제기되었습니다.</p>
+          <div class="callout">
+            헌법 제77조 요건 미충족 계엄<br>
+            → <strong>헌법 제1조의 민주적 헌정질서 파괴</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 법적 절차 -->
+    <div class="procedure-section">
+      <div class="section-label">법적 절차</div>
+      <div class="section-title">사법적 판단</div>
+
+      <div class="procedure-list">
+        <div class="procedure-row header">
+          <div class="col">절차</div>
+          <div class="col">내용</div>
+        </div>
+        <div class="procedure-row">
+          <div class="col">헌법재판소 탄핵심판</div>
+          <div class="col">
+            2025년 4월 4일 탄핵 인용
+            <span class="badge">파면 확정</span>
+          </div>
+        </div>
+        <div class="procedure-row">
+          <div class="col">형사재판</div>
+          <div class="col">
+            내란죄(형법 제87조) 혐의로 기소
+            <span class="badge yellow">진행 중</span>
+          </div>
+        </div>
+        <div class="procedure-row">
+          <div class="col">핵심 논거</div>
+          <div class="col">위헌적 계엄으로 헌정질서(헌법 제1조) 파괴 시도</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 헌재 결정 요지 -->
+    <div class="verdict-section">
+      <div class="section-label">헌법재판소 결정</div>
+      <div class="section-title">탄핵 결정 요지</div>
+
+      <div class="verdict-card">
+        <div class="case-id">2025헌나8</div>
+        <blockquote>
+          비상계엄 선포는 헌법이 정한 요건을 갖추지 못하였고, 국회의 권한 행사를 봉쇄하려 한 행위는
+          <span class="highlight">국민주권주의 및 민주주의 원칙에 정면으로 위배</span>된다.
+        </blockquote>
+        <div class="verdict-note">
+          헌법 제1조가 선언한 <strong>민주공화국·국민주권 원리</strong>를 탄핵 사유의 핵심 근거로 인용하였습니다.
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>대한민국 헌법 제1조 관련 판례 정리 &nbsp;·&nbsp; 법률 정보 참고용</p>
+  </footer>
+
+</body>
+</html>
